@@ -1,4 +1,4 @@
-# pyrlyn/docs-template
+<h1><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg"><img src="assets/logo.svg" width="32" height="32" align="absmiddle" alt=""></picture> pyrlyn/docs-template</h1>
 
 Shared documentation template for technical pyrlyn repositories that are not standalone products, such as `ci`, `tools`, `landing`, `brand` or `packages`. It reads the root `README.md` and the Obsidian vault in `docs/` and writes a plain, docs-first site to `website/dist/`. It uses Node.js built-ins only.
 

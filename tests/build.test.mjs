@@ -62,6 +62,14 @@ test("logo is shown only when assets/logo.svg exists", () => {
   assert.match(html, /brand__logo--light has-dark/);
   assert.match(html, /brand__logo--dark/);
   assert.ok(fs.existsSync(path.join(dir2, "website/dist/assets/logo-dark.svg")));
+  for (const [page, prefix] of [["index.html", ""], ["review/notes.html", "../"]]) {
+    const content = read(dir2, page);
+    for (const name of ["logo.svg", "logo-dark.svg"]) {
+      const src = prefix + "assets/" + name;
+      assert.ok(content.includes('src="' + src + '"'), page + " should reference " + src);
+      assert.ok(fs.existsSync(path.resolve(dir2, "website/dist", path.dirname(page), src)));
+    }
+  }
 });
 
 test("config is validated strictly", () => {

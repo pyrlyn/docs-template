@@ -407,8 +407,8 @@ export function build(root, opts = {}) {
   const logoHtml = (() => {
     if (!cfg.logo) return "";
     const dark = cfg.logo.dark;
-    return '<img class="brand__logo brand__logo--light' + (dark ? " has-dark" : "") + '" src="__BASE__' + escapeHtml(path.posix.basename(cfg.logo.light)) + '" alt="" width="20" height="20">' +
-      (dark ? '<img class="brand__logo brand__logo--dark" src="__BASE__' + escapeHtml(path.posix.basename(cfg.logo.dark)) + '" alt="" width="20" height="20">' : "");
+    return '<img class="brand__logo brand__logo--light' + (dark ? " has-dark" : "") + '" src="__BASE__assets/' + escapeHtml(path.posix.basename(cfg.logo.light)) + '" alt="" width="20" height="20">' +
+      (dark ? '<img class="brand__logo brand__logo--dark" src="__BASE__assets/' + escapeHtml(path.posix.basename(cfg.logo.dark)) + '" alt="" width="20" height="20">' : "");
   })();
 
   const host = repoName + "." + cfg.docsDomain;

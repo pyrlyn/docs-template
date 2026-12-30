@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pyrlyn/docs-template/blob/main/site.schema.json",
+  "title": "pyrlyn/docs-template site config",
+  "description": "Configuration for a technical documentation site. Place it at website/site.json (preferred) or docs/site.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "generator": {
+      "const": "pyrlyn/docs-template"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^v\\d+\\.\\d+\\.\\d+$",
+      "description": "Exact release tag of pyrlyn/docs-template, for example v0.1.0. Do not pin main."
+    },
+    "docsDomain": {
+      "type": "string",
+      "pattern": "^(\\{\\{[a-z_]+\\}\\}|[A-Za-z0-9.-]+)$",
+      "default": "{{docs_domain}}",
+      "description": "Technical docs domain. The site host is <repo>.<docsDomain>. Until the domain is chosen, keep the placeholder {{docs_domain}}."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Lowercase project name. Defaults to the repository name from the origin remote."
+    },
+    "repoUrl": {
+      "type": "string",
+      "pattern": "^https://github\\.com/[\\w.-]+/[\\w.-]+/?$",
+      "description": "GitHub repository URL for edit/source links. Defaults to the origin remote."
+    },
+    "branch": {
+      "type": "string",
+      "pattern": "^[\\w./-]+$",
+      "description": "Branch used in edit/source links. Defaults to the remote default branch, or main."
+    },
+    "logo": {
+      "description": "Optional logo override. By default assets/logo.svg (and assets/logo-dark.svg) are used when present; if absent nothing is shown.",
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "boolean",
+          "const": false
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "light"
+          ],
+          "properties": {
+            "light": {
+              "type": "string",
+              "minLength": 1
+            },
+            "dark": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "docsDir": {
+      "type": "string",
+      "default": "docs"
+    },
+    "readme": {
+      "type": "string",
+      "default": "README.md"
+    },
+    "outDir": {
+      "type": "string",
+      "default": "website/dist"
+    }
+  }
+}
